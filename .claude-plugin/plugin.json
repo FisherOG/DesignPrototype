@@ -1,0 +1,7 @@
+{
+  "name": "prototype-viewer",
+  "description": "Turns a design link or screenshots into a clickable prototype with a flow map, device mockups, block focus and comments.",
+  "author": { "name": "Nikita Derkach" },
+  "license": "MIT",
+  "keywords": ["design", "prototype", "figma", "mobbin", "mockup"]
+}

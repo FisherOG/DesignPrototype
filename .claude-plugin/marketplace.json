@@ -1,0 +1,12 @@
+{
+  "name": "prototype-viewer-skill",
+  "description": "A design skill that turns mockup links into clickable prototypes",
+  "owner": { "name": "Nikita Derkach" },
+  "plugins": [
+    {
+      "name": "prototype-viewer",
+      "source": "./",
+      "description": "Turns a design link or screenshots into a clickable prototype with a flow map, device mockups, block focus and comments."
+    }
+  ]
+}

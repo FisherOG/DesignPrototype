@@ -1,0 +1,68 @@
+<script type="application/json" id="config">
+{"id":"ryadom-demo","title":"Рядом","version":1,"size":"393x852","start":"map","themes":["light","dark"],"theme":"light","fixed":[],
+"description":"Демо-прототип проката велосипедов: карта экранов, мокап телефона, фокус на блоке, темы и комментарии."}
+</script>
+<style>
+:host{--bg:#f3f4ef;--card:#fff;--ink:#13160f;--mid:#686d60;--line:#e2e4db;--lime:#c6f24e;--on:#13160f;--map:#e6e9de;--road:#fff;--water:#bfe0ea;--pin:#13160f;--pint:#c6f24e;--park:#cfe3b4;font:16px/1.4 Onest,system-ui,sans-serif;color:var(--ink)}
+:host([data-theme="dark"]){--bg:#0f110d;--card:#1b1e17;--ink:#f2f4ec;--mid:#9aa08f;--line:#2b2f25;--map:#181b15;--road:#2a2e25;--water:#17323b;--pin:#c6f24e;--pint:#13160f;--park:#223018}
+.screen{background:var(--bg)}h1{font-size:28px;line-height:1.1;margin:0;font-weight:600;letter-spacing:-.02em}h2{font-size:19px;margin:0;font-weight:600}p{margin:0;color:var(--mid)}
+.pad{padding:0 20px}.head{padding:calc(var(--safe-top) + 10px) 20px 12px;display:flex;align-items:center;gap:14px}
+.ic{width:44px;height:44px;border-radius:22px;background:var(--card);display:grid;place-items:center;flex:none}.ic svg,.sv{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cta{display:block;width:100%;height:58px;border-radius:20px;background:var(--lime);color:var(--on);font-weight:600;font-size:17px;text-align:center}
+.foot{padding:12px 20px calc(var(--safe-bottom) + 10px)}.card{background:var(--card);border-radius:24px;padding:18px}
+.map{position:absolute;inset:0;width:100%;height:100%;background:var(--map)}.map .r{stroke:var(--road);fill:none;stroke-width:13;stroke-linecap:round}.map .w{fill:var(--water)}.map .p{fill:var(--park)}
+.row{display:flex;align-items:center;gap:14px}.row>div{flex:1}.row+.row{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.num{font-size:58px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:5px 11px;border-radius:12px;background:var(--bg);font-size:14px;font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid b{display:block;font-size:24px;font-weight:600}
+.opt{border:2px solid transparent;width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:18px;padding:14px 16px}.opt.on{border-color:var(--ink)}.opt b{display:block}
+.sheet{background:var(--card);border-radius:32px 32px 0 0;padding:22px 20px calc(var(--safe-bottom) + 12px);gap:12px}
+.bike{width:100%;display:block}.stars{display:flex;gap:8px;margin-top:12px}.stars button{flex:1;height:48px;border-radius:16px;background:var(--bg);font-weight:600;text-align:center}.stars button.on{background:var(--lime);color:var(--on)}
+</style>
+
+<template data-screen="map" data-title="Карта">
+ <svg class="map" viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice" data-name="Карта"><path class="w" d="M-10 90C90 130 120 230 250 240s150 70 160 100V-10H-10z"/><rect class="p" x="28" y="330" width="130" height="150" rx="26"/><path class="r" d="M-10 300C120 310 210 330 410 430M190 200v560M-10 540h420M300 240v400M70 480v300"/><g fill="var(--pin)"><circle cx="190" cy="318" r="19"/><circle cx="300" cy="470" r="19"/><circle cx="70" cy="540" r="19"/></g><g fill="var(--pint)" font-size="16" font-weight="600" text-anchor="middle"><text x="190" y="324">4</text><text x="300" y="476">7</text><text x="70" y="546">2</text></g><circle cx="190" cy="430" r="10" fill="#2f7bff" stroke="#fff" stroke-width="4"/></svg>
+ <div class="head" style="position:relative;justify-content:space-between"><div data-name="Адрес" class="card" style="padding:12px 18px;border-radius:22px"><b>Набережная, 14</b></div><button class="ic" data-name="История поездок" data-go="history" aria-label="История"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg></button></div>
+ <div style="flex:1"></div>
+ <div class="pad" style="position:relative;padding-bottom:calc(var(--safe-bottom) + 10px)"><div class="card" data-name="Карточка станции"><div class="row" data-name="Ближайшая станция"><div><h2>Парк, северный вход</h2><p>2 минуты пешком, 4 велосипеда</p></div></div><button class="cta" style="margin-top:16px" data-name="Кнопка выбора" data-go="bike">Выбрать велосипед</button></div></div>
+</template>
+
+<template data-screen="bike" data-title="Велосипед">
+ <div class="head"><button class="ic" data-back aria-label="Назад" data-name="Назад"><svg viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button><h2>Город 07</h2></div>
+ <div class="scroll pad"><div class="card" style="background:var(--lime);color:var(--on)" data-name="Фото велосипеда"><svg class="bike" viewBox="0 0 320 210" fill="none" stroke="#13160f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="72" cy="140" r="50"/><circle cx="248" cy="140" r="50"/><path d="m72 140 46-78h92l-62 78zM148 140l-36-92M96 46h32M248 140 204 34h30"/><circle cx="148" cy="140" r="11" fill="#13160f"/></svg></div>
+ <div class="grid" style="margin:10px 0" data-name="Характеристики"><div class="card" data-name="Заряд"><p>Заряд</p><b>86%</b></div><div class="card" data-name="Запас хода"><p>Запас хода</p><b>42 км</b></div></div>
+ <div class="card" data-name="Условия"><div class="row"><div><b>Первые 5 минут</b><p>Можно вернуть бесплатно</p></div></div><div class="row"><div><b>Завершение</b><p>На любой станции в городе</p></div></div></div></div>
+ <div class="foot"><button class="cta" data-name="Кнопка тарифа" data-go="plan">Выбрать тариф</button></div>
+</template>
+
+<template data-screen="plan" data-title="Тариф" data-over="bike">
+ <h1>Тариф</h1>
+ <button class="opt on" data-live data-name="Поминутный"><span><b>Поминутно</b><p>Для коротких поездок</p></span><b>8 ₽/мин</b></button>
+ <button class="opt" data-live data-name="На день"><span><b>На день</b><p>Без ограничений до полуночи</p></span><b>490 ₽</b></button>
+ <button class="cta" style="margin-top:6px" data-name="Кнопка старта" data-go="ride" data-via="fade">Начать поездку</button>
+</template>
+
+<template data-screen="ride" data-title="Поездка">
+ <svg class="map" viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice" data-name="Маршрут"><path class="w" d="M-10 60C90 100 160 160 280 150s120 50 130 60V-10H-10z"/><rect class="p" x="230" y="300" width="140" height="120" rx="26"/><path class="r" d="M-10 260h420M200 150v560M60 200v460M-10 470h420"/><path d="M60 600V470h140V260h130" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="330" cy="260" r="12" fill="var(--lime)" stroke="var(--ink)" stroke-width="6"/></svg>
+ <div style="flex:1"></div>
+ <div class="pad" style="position:relative;padding-bottom:calc(var(--safe-bottom) + 10px)"><div class="card" data-name="Панель поездки"><p>В пути</p><div class="num" data-name="Таймер" id="t">12:40</div><div class="grid" style="margin:16px 0"><div data-name="Расстояние"><p>Расстояние</p><b>3,1 км</b></div><div data-name="Стоимость"><p>Стоимость</p><b>104 ₽</b></div></div><button class="cta" data-name="Завершить" data-go="done">Завершить на станции</button></div></div>
+</template>
+
+<template data-screen="done" data-title="Итог">
+ <div class="head" style="padding-bottom:0"></div>
+ <div class="scroll pad"><h1 data-name="Заголовок" style="margin:18px 0 20px">Поездка<br>завершена</h1><div class="card" data-name="Чек"><div class="num">104 ₽</div><p style="margin-top:8px">13 минут, 3,1 км</p><div class="row" style="margin-top:16px"><svg class="sv" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg><span>Карта •• 4821</span></div></div>
+ <div class="card" style="margin-top:10px" data-name="Оценка"><h2>Как велосипед?</h2><div class="stars"><button data-live>1</button><button data-live>2</button><button data-live>3</button><button data-live>4</button><button data-live>5</button></div></div></div>
+ <div class="foot"><button class="cta" data-name="На карту" data-go="map" data-via="reset">Вернуться на карту</button></div>
+</template>
+
+<template data-screen="history" data-title="История">
+ <div class="head"><button class="ic" data-back aria-label="Назад" data-name="Назад"><svg viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button><h2>История</h2></div>
+ <div class="scroll pad"><div class="card" data-name="Итоги месяца" style="margin-bottom:10px"><p>За декабрь</p><div class="num">47 км</div></div><div class="card" data-name="Список поездок" id="l"></div></div>
+</template>
+
+<script>
+proto.screen('plan',root=>{const o=root.querySelectorAll('.opt');o.forEach(b=>b.onclick=()=>o.forEach(x=>x.classList.toggle('on',x===b)))});
+proto.screen('done',root=>{const s=root.querySelectorAll('.stars button');s.forEach((b,i)=>b.onclick=()=>s.forEach((x,k)=>x.classList.toggle('on',k<=i)))});
+proto.screen('ride',(root,api)=>{let s=760;const t=root.querySelector('#t');if(!api.flow)setInterval(()=>{s++;t.textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},1000)});
+proto.screen('history',root=>{root.querySelector('#l').innerHTML=[['28 декабря','Парк → Вокзал','168 ₽'],['24 декабря','Набережная → Рынок','96 ₽'],['19 декабря','Музей → Парк','120 ₽'],['11 декабря','Рынок → Набережная','88 ₽']].map(r=>`<div class="row" data-name="Поездка ${r[0]}"><div><b>${r[1]}</b><p>${r[0]}</p></div><b>${r[2]}</b></div>`).join('')});
+</script>
